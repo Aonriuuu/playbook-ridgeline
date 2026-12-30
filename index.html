@@ -1,0 +1,608 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Playbook</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101815;color:#f6f1e4;font:15px/1.5 "Segoe UI",sans-serif;--gold:#ebca90;--dim:#b2bfb6;--line:#344139;color-scheme:dark}
+header{border-bottom:1px solid var(--line)}header>div,main{width:min(1100px,92%);margin:auto}header>div,nav,button,.row,.line,.brand{display:flex;align-items:center;gap:11px}.row,header>div{justify-content:space-between}header>div{height:78px}.brand{font:26px Georgia}.brand svg{width:31px;height:36px;color:var(--gold)}button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:10px;border-radius:8px;justify-content:center}button:hover{background:#ffffff10}button:focus-visible,input:focus,textarea:focus{outline:2px solid var(--gold)}svg{width:19px;height:19px;flex:none}nav button{color:var(--dim);padding:10px 16px}nav .on,.badge{background:#2d382e;color:var(--gold)}.badge{border:1px solid #796a4d;border-radius:50%;width:39px;height:39px;font:20px Georgia}
+h1,h2,h3{font:normal 44px/1.14 Georgia;margin:0}h1{letter-spacing:-1px}h2{font-size:27px}h3{font-size:21px}main{padding:35px 0 90px}.hero,article,details{border-radius:18px;border:1px solid var(--line);background:#19241f;overflow:hidden}.hero{position:relative;margin:25px 0 22px;padding:31px 35px;background:#1b3029;isolation:isolate}.hero>svg{position:absolute;right:0;top:0;width:80%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 58%)}.hero h2{font-size:34px;margin:12px 0 20px;max-width:62%;text-shadow:0 2px 5px #101815}.gold,.line svg,summary::marker{color:var(--gold)}.primary{background:var(--gold);color:#1a251e;font-weight:600;padding:11px 19px}.primary:hover{background:#ffe1a9}.outline{border:1px solid #ffffff45;background:#15201b99}.grid{display:grid;grid-template-columns:1.16fr 1fr;gap:22px;align-items:start}article,details{padding:24px 27px;margin-bottom:18px}article>.row:first-child{margin-bottom:12px}small,.muted,p{color:var(--dim);font-size:14px}.check{width:100%;justify-content:start;text-align:left;padding:13px 0;border-radius:0;border-bottom:1px solid #ffffff10}.check:last-child{border:0}.box{width:21px;height:21px;border:1.5px solid #75877b;border-radius:6px;flex:none}.done .box{background:var(--gold);color:#19241f}.done{color:#a6b6ab;text-decoration:line-through}.check>svg{margin-left:auto;color:#94ab9d}.ring{border-radius:50%;padding:4px;background:conic-gradient(var(--gold) var(--p),#37453d 0)}.ring span{display:grid;place-items:center;width:49px;height:49px;background:#19241f;border-radius:50%;font-size:14px}.week{display:flex;justify-content:space-between;gap:4px;margin:16px 0}.week button{flex:1;flex-direction:column;gap:4px;padding:10px 0;font-size:17px}.week .on{background:#eaca90;color:#131e17}.week small{color:inherit;font-size:12px}.week i{height:5px;width:5px;background:currentColor;border-radius:50%}summary{cursor:pointer;font:22px Georgia}details[open] summary{margin-bottom:16px}p{line-height:1.65;font-size:15px}input,textarea{background:#101915;border:1px solid #46564c;border-radius:9px;padding:12px;min-width:0;width:100%}textarea{resize:vertical;min-height:100px}dialog{width:min(92%,440px);background:#19241f;color:inherit;border:1px solid #59695b;border-radius:16px;padding:26px}dialog::backdrop{background:#050b09bc}dialog input{margin:20px 0}button:disabled{opacity:.4;cursor:default}h2,button,p{overflow-wrap:anywhere}.row.wrap{flex-wrap:wrap}.gap{margin:22px 0}.clock{font-variant-numeric:tabular-nums}
+@media(max-width:980px){nav{position:fixed;bottom:0;left:0;width:100%;background:#16231efc;border-top:1px solid var(--line);z-index:5;justify-content:space-around;gap:0;padding-bottom:env(safe-area-inset-bottom)}nav button{flex-direction:column;font-size:12px;gap:3px;padding:10px 8px}header>div{height:60px}.brand{font-size:22px}main{padding:22px 0 110px}.grid{display:block}h1{font-size:33px}.hero{margin:16px 0;padding:22px 18px}.hero>svg{width:720px;right:-120px;mask-image:linear-gradient(90deg,transparent 40%,#0009 90%)}.hero h2{max-width:100%;font-size:27px}.hero .line{flex-wrap:wrap}article,details{padding:18px}h2{font-size:24px}.primary{padding:11px 13px}.row.wrap{gap:5px}.week button{padding:9px 0}}
+.historyRow{width:100%;border-bottom:1px solid var(--line);padding:14px 0}.historyRow meter{width:35%}.historyRow small{margin-left:auto}#historyMonth{width:auto;max-width:65%}.ranges{display:flex;background:#101815;border-radius:10px;padding:4px}.ranges button{font-size:14px;padding:9px 13px}.ranges [aria-pressed=true]{background:var(--gold);color:#101815}.plot{position:relative;margin:10px 9px 0 25px}.plot svg{width:100%;height:210px;overflow:visible;display:block;color:var(--gold)}.plot span{position:absolute;top:42%;text-align:center;left:0;right:0;background:#19241f;padding:6px}.ranges button:hover{outline:1px solid var(--gold)}@media(max-width:500px){.ranges{width:100%;margin-top:10px}.ranges button{flex:1;padding:10px 0}}.books{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.books article{margin:0;display:flex;flex-direction:column}.books h2{margin:14px 0 5px}.practice{margin:auto 0 12px;border-left:2px solid var(--gold);background:#101915;padding:12px 16px 0}.practice button{padding-left:0}.books .check{width:auto}.books a{text-decoration:none}.books a:hover{text-decoration:underline}@media(max-width:900px){nav button{padding:9px 6px}}@media(max-width:980px){.books article{margin-bottom:14px}nav button{font-size:11px;padding:9px 2px}.ranges button{min-width:0;font-size:13px}}[hidden]{display:none!important}#notes output,#reviewStatus{color:var(--gold);font-size:14px}#notes{width:min(94%,540px)}#resource{overflow-wrap:anywhere}.skill{overflow-wrap:anywhere}.skill summary small{font-family:Segoe UI,sans-serif}.steps{display:flex;gap:5px;align-items:end;height:46px}.step{width:12px;background:var(--gold);border-radius:3px}.attempt{padding:14px 0;border-top:1px solid var(--line);margin-top:12px}.attempt p{white-space:pre-wrap;margin:7px 0}.attempt details{padding:10px;margin:10px 0}.attempt summary{font:15px Segoe UI,sans-serif;color:var(--gold)}#practiceDialog select{width:100%;display:block;margin:6px 0 12px;padding:11px;background:#101915;color:inherit;font:inherit;border-radius:8px}.priorities{overflow-wrap:anywhere}.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}.pick{background:#101915;border:1px solid var(--line);text-align:left;justify-content:flex-start;padding:14px;color:var(--gold)}.pick span{flex:1;min-width:0}.books article:focus{outline:2px solid var(--gold);outline-offset:2px}.resourceRow{border-bottom:1px solid #ffffff10;gap:3px}.resourceRow .check{width:32px;flex:none;justify-content:center;border:none;min-height:44px}.resourceOpen{flex:1;min-width:0;align-items:flex-start;text-align:left;flex-direction:column;gap:4px;padding:12px 4px}.resourceOpen span{width:100%}.resourceOpen svg{width:15px;height:15px}.resourceOpen small{gap:6px;font-size:13px}.chapter{padding:12px;margin:4px 0;overflow-wrap:anywhere}.chapter summary{font:17px Georgia}#chapterDialog{width:min(94%,520px)}.books .more{width:100%;justify-content:space-between;border-top:1px solid var(--line);border-radius:0;margin-top:8px;padding:13px 0 0}.books .more[aria-expanded=true] svg{transform:rotate(180deg)}.reviewBody{overflow-wrap:anywhere;padding-top:14px}.reviewBody p{white-space:pre-wrap;margin:6px 0 15px}.reviewBody .feedback{padding-bottom:1px}.bookStack{display:flex;flex-direction:column;gap:22px;min-width:0}</style>
+<header><div><div class=brand><svg viewBox="0 0 32 38" fill=none stroke=currentColor stroke-width="1.6"><path d="M2 3L16 1L30 3V19Q30 29 16 36Q2 29 2 19Z M5 23L12 12L22 27M15 17L20 9L28 22M9 24L13 19L19 28"/></svg>Playbook</div><nav></nav><div class=line><a class=gold href="ridgeline.html">Ridgeline ↗</a><button class=badge aria-label="Profile and data" onclick="go(5)">⚙</button></div></div></header>
+<main></main><dialog><form><h2></h2><input required maxlength=160 aria-label="New value"><label hidden>Scorecard item<select id="linkHabit" style="display:block;width:100%;padding:12px;margin:8px 0 18px;border-radius:8px;font:inherit;background:#101915"></select></label><div class=row><button type=button onclick="dlg.close()">Cancel</button><button class=primary>Save</button></div></form></dialog>
+<dialog id="notes" aria-labelledby="resource"><form>
+<h2 id="resource"></h2><p>What clicked? Where could you try it this week?</p>
+<textarea aria-label="My notes" maxlength="12000" rows="7" placeholder="One idea I want to use…"></textarea>
+<output aria-live="polite"></output>
+<p>Saved only in this browser.</p>
+<div class="row wrap"><button type="button" onclick="this.closest('dialog').close()">Close</button><button class="primary">Finish & submit</button></div>
+<button type="button" class="undo gold">Mark unfinished</button></form></dialog>
+<dialog id="practiceDialog" aria-label="Exercise check-in"><form>
+<h2>How did it go?</h2><p></p>
+<label>Skill<input name="skill" maxlength="52" required list="skillList"></label><datalist id="skillList"></datalist><label>Did you meet the goal?<select name="result"><option value="">Not rated</option><option>Met</option><option>Partly</option><option>Not yet</option></select></label><label>Difficulty<select required name="rating" style="display:block;padding:12px;width:100%;font:inherit;margin:8px 0 18px;background:#101915;border-radius:8px"><option value="">Choose one</option><option>Too easy</option><option>About right</option><option>Too hard</option><option>Got stuck</option></select></label>
+<label>What worked or got in the way?<textarea required maxlength="2500" name="answer" placeholder="I got started, but after five minutes…"></textarea></label>
+<p>Saved only in this browser.</p>
+<div class="row wrap"><button type="button" onclick="this.closest('dialog').close()">Later</button><button class="primary">Save reflection</button></div></form></dialog>
+<dialog id="chapterDialog" aria-label="Chapter notes"><form>
+<h2></h2><p>Submit to check off this reading session and get coaching. The book stays in progress.</p>
+<label>Chapter number or title<input name="chapter" maxlength="120" required placeholder="Chapter 1"></label>
+<label>My notes<textarea name="memo" rows="6" maxlength="12000" required placeholder="What stood out? Where could you use it?"></textarea></label>
+<div class="row wrap"><button type="button" onclick="this.closest('dialog').close()">Close</button><button class="primary">Submit chapter</button></div>
+</form></dialog><script>
+const icons={"sun":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-sun\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"4\" />\n  <path d=\"M12 2v2\" />\n  <path d=\"M12 20v2\" />\n  <path d=\"m4.93 4.93 1.41 1.41\" />\n  <path d=\"m17.66 17.66 1.41 1.41\" />\n  <path d=\"M2 12h2\" />\n  <path d=\"M20 12h2\" />\n  <path d=\"m6.34 17.66-1.41 1.41\" />\n  <path d=\"m19.07 4.93-1.41 1.41\" />\n</svg>\n","map":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-map\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" />\n  <path d=\"M15 5.764v15\" />\n  <path d=\"M9 3.236v15\" />\n</svg>\n","chart-no-axes-column":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-chart-no-axes-column\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 21v-6\" />\n  <path d=\"M12 21V3\" />\n  <path d=\"M19 21V9\" />\n</svg>\n","book-open":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-book-open\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 5v16\" />\n  <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />\n</svg>\n","moon":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-moon\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />\n</svg>\n","timer":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-timer\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" />\n  <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" />\n  <circle cx=\"12\" cy=\"14\" r=\"8\" />\n</svg>\n","target":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-target\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <circle cx=\"12\" cy=\"12\" r=\"6\" />\n  <circle cx=\"12\" cy=\"12\" r=\"2\" />\n</svg>\n","house":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-house\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" />\n  <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n</svg>\n","cross":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-cross\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4a1 1 0 0 1 1 1v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4a1 1 0 0 1 1-1h4a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-4a1 1 0 0 1-1-1V4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4a1 1 0 0 1-1 1z\" />\n</svg>\n","handshake":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-handshake\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m11 17 2 2a1 1 0 1 0 3-3\" />\n  <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" />\n  <path d=\"m21 3 1 11h-2\" />\n  <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" />\n  <path d=\"M3 4h8\" />\n</svg>\n","heart":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-heart\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />\n</svg>\n","calendar-days":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-calendar-days\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 2v3\" />\n  <path d=\"M16 2v3\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n  <path d=\"M8 13h.01\" />\n  <path d=\"M12 13h.01\" />\n  <path d=\"M16 13h.01\" />\n  <path d=\"M8 17h.01\" />\n  <path d=\"M12 17h.01\" />\n  <path d=\"M16 17h.01\" />\n</svg>\n","square":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-square\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />\n</svg>\n","play":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-play\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />\n</svg>\n","pencil":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-pencil\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" />\n  <path d=\"m15 5 4 4\" />\n</svg>\n","chevron-left":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-chevron-left\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m15 18-6-6 6-6\" />\n</svg>\n","chevron-right":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-chevron-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m9 18 6-6-6-6\" />\n</svg>\n","arrow-up-right":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-arrow-up-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M7 7h10v10\" />\n  <path d=\"M7 17 17 7\" />\n</svg>\n","plus":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-plus\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />\n</svg>\n","arrow-right":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-arrow-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 12h14\" />\n  <path d=\"m12 5 7 7-7 7\" />\n</svg>\n","check":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 6 9 17l-5-5\" />\n</svg>\n","dumbbell":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-dumbbell\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\" />\n  <path d=\"m2.5 21.5 1.4-1.4\" />\n  <path d=\"m20.1 3.9 1.4-1.4\" />\n  <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\" />\n  <path d=\"m9.6 14.4 4.8-4.8\" />\n</svg>\n","library":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-library\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m16 6 4 14\" />\n  <path d=\"M12 6v14\" />\n  <path d=\"M8 8v12\" />\n  <path d=\"M4 4v16\" />\n</svg>\n","chevron-down":"<!-- @license lucide-static v1.97.0 - ISC -->\n<svg\n  class=\"lucide lucide-chevron-down\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m6 9 6 6 6-6\" />\n</svg>\n"},ic=n=>icons[n],$=s=>document.querySelector(s),dlg=$('dialog'),main=$('main'),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function landscape(){
+let seed=29,r=()=> (seed=seed*16807%2147483647)/2147483647
+let s='<svg aria-hidden="true" viewBox="0 0 820 240" preserveAspectRatio="none"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#597568"/><stop offset=".65" stop-color="#efc98e"/></linearGradient><filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3"/></filter></defs><rect width="820" height="240" fill="url(#sky)"/><circle cx="590" cy="84" r="50" fill="#ffdf9d"/>'
+for(let i=0;i<9;i++){let x=410+r()*130,y=25+r()*50;s+='<path fill="none" stroke="#213b32" d="M'+x+' '+y+'q4 -1 7 3q1 -4 6 -5"/>'}
+;['#938e71','#627b67','#416456','#27493e','#102e27','#0c211d'].forEach((c,j)=>{
+let a=[[80,90,54,93,62,103,135,89,55,92],[120,90,119,64,112,135,150,111,92,70],[100,120,85,105,137,160,131,149,118,90],[120,130,119,150,170,183,165,142,124,110],[140,156,135,150,181,200,189,171,160,122],[180,161,170,172,200,227,214,194,176,155]][j],p='M0 250',trees=''
+for(let x=0;x<=820;x+=2){let k=Math.floor(x/100),y=a[k]+(a[k+1]-a[k])*(x%100)/100+Math.sin(x/16+j)*4+r()*5
+p+=' L'+x+' '+y.toFixed(1)
+if(j>=3&&r()<.52){let h=(r()+.2)*(j-2)*(4+Math.max(0,x-650)/10);trees+='<path transform="translate('+x+' '+(y+6)+') scale('+h/100+')" d="M0 -100L-10 -60H-6L-16 -33H-10L-21 0H21L10 -33H16L6 -60H10Z"/>'}}
+s+='<g fill="'+c+'"><path d="'+p+'V250Z"/>'+trees+'</g>'})
+return s+'<rect width="100%" height="100%" filter="url(#grain)" opacity=".1"/></svg>'}
+const art=landscape(),tabs=['Today','30-day plan','Progress','Routines','Library','Settings'],names=['sun','map','chart-no-axes-column','book-open','library'],key='mobile.playbook.v1',date=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),today=()=>date(new Date()),shift=(d,n)=>{let x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return date(x)},fmt=(d,o)=>new Date(d+'T12:00').toLocaleDateString('en-US',o)
+const historyStart=JSON.parse(localStorage.getItem(key)||'null')?.start||today();let month='';let localDay=today();function roll(){if(today()===localDay||dlg.open||document.activeElement?.matches("textarea,input"))return;localDay=day=today();month='';render()}setInterval(roll,10000);document.addEventListener("visibilitychange",roll);window.addEventListener("focus",roll);
+let db=JSON.parse(localStorage.getItem(key)||'null')||{days:{},plan:{},start:today()},day=today(),page=0,offset=0,focusDay
+const save=()=>{localStorage.setItem(key,JSON.stringify(db));shareSkills()},record=d=>db.days[d]??={checks:[],tasks:[]},score=d=>db.days[d]?.checks.length||0
+let readingOrigin=null;function go(i){readingOrigin=null;page=i;if(!i)day=today();month="";render();scrollTo(0,0)}
+function edit(title,value,fn){$('#linkHabit').parentElement.hidden=true;dlg.querySelector('input').oninput=null;dlg.querySelector('h2').textContent=title;let input=dlg.querySelector('input');input.value=value;dlg.querySelector('form').onsubmit=e=>{e.preventDefault();if(!input.value.trim())return;fn(input.value.trim());save();dlg.close();render()};dlg.showModal();input.select()}
+const habits=['Kept my sleep routine','Started a commitment on time','Finished my priority or rested intentionally','Reset my space','Made time for my faith','Kept a promise','Connected with someone','Worked out or took a planned rest day'],symbols=['moon','timer','target','house','cross','handshake','heart','dumbbell']
+function gymTask(label){return !(!/\b(?:gym|workout|work out|lifting|strength training)\b/i.test(label)||/\b(?:rest day|gym bag|gym membership)\b/i.test(label))}
+function gymPercent(date){
+ if(date>today())return null
+ try{
+  const log=JSON.parse(localStorage.getItem('mobile-ridge-v1'))?.logs?.[date]
+  if(!log||log.done||!Object.keys(log).some(k=>!['plan','done','stepCount'].includes(k)&&log[k]))return null
+  const checked=Object.keys(log).filter(k=>log[k]===true&&/^(warm|prep|rehab\d+|e\d+c|f\d+)$/.test(k)).length
+  const holds=['pl','sq','bar'].reduce((sum,k,j)=>sum+(log[k]?1:Math.min(1,Math.max(0,Number(log['hold'+j])||0)/60)),0)
+  const total=log.stepCount>0?log.stepCount:18
+  return Math.min(100,Math.round(100*(checked+holds)/total))
+ }catch{return null}
+}
+function gymMeter(percent){
+ if(percent===null)return ''
+ return '<span class="gymProgress" style="display:block;margin-top:6px;font-size:13px"><span style="display:flex;justify-content:space-between"><span>'+(percent===100?'Ready to save':'In progress')+'</span><b>'+percent+'%</b></span><progress aria-label="Workout progress" style="display:block;width:100%;height:10px;accent-color:#ebca90" max="100" value="'+percent+'"></progress></span>'
+}
+function commitment(label,on,action){
+ if(!gymTask(label))return check(label,on,action)
+ const status=on?'':gymMeter(gymPercent(day))
+ const url='ridgeline.html#'+encodeURIComponent(day)
+ return '<button class="check '+(on?'done':'')+'" style="width:auto;flex:none" aria-label="Mark gym session complete" aria-pressed="'+!!on+'" onclick="'+action+'"><span class=box>'+(on?ic('check'):'')+'</span></button><a class="gold gymLink" style="flex:1;overflow-wrap:anywhere;padding:10px 0;text-decoration:'+(on?'line-through':'none')+'" href="'+url+'">'+esc(label)+' '+ic('arrow-up-right')+status+'</a>'
+}
+function check(label,on,action,icon){return '<button class="check '+(on?'done':'')+'" aria-pressed="'+!!on+'" onclick="'+action+'"><span class=box>'+(on?ic('check'):'')+'</span>'+esc(label)+(icon?ic(icon):'')+'</button>'}
+function toggle(a,i){a.includes(i)?a.splice(a.indexOf(i),1):a.push(i);save();render()}
+function week(d){let start=today();return '<div class=week>'+Array.from({length:8},(_,i)=>{let v=shift(start,i);return '<button class="'+(v===d?'on':'')+'" onclick="day=shift(today(),'+i+');render()"><small>'+fmt(v,{weekday:'short'})+'</small>'+Number(v.slice(-2))+'<i style="opacity:'+(score(v)||planned[v]||shifts[v]?1:.25)+'"></i></button>'}).join('')+'</div>'}
+const plan=[
+['Self-command','Set a bedtime that fits work','Reset my room for five minutes','Put my phone away before switching tasks','Finish three 30-minute business sessions','Update my calendar'],
+['Presentation','Build five outfits from my closet','Set a grooming routine','Record a one-minute explanation at a slower pace','Clean out the car','Reply to outstanding messages'],
+['Competence','Finish one business milestone','Teach a skill to someone','Start two professional conversations','Prepare one meal independently','Review what improved'],
+['Integration','Plan a repeatable week','Address a frustration directly if needed','Finish an outstanding commitment','Review my space and relationships','Choose the habits worth keeping'],
+['Review','Write down what feels easier','Choose one milestone for next month']]
+const manual=[['Daily focus','Choose a small action you can finish in ten minutes.'],['Weekly review','Look at your progress and choose one thing to try again.'],['Training','Open Ridgeline to record your workouts.']]
+function timer(){let t=db.timer;if(!t)return 'Start focus';let s=Math.max(0,Math.ceil((t.end-Date.now())/1000));return s?'Stop · '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Finish session'}
+function run(){if(db.timer){if(Date.now()>=db.timer.end)record(db.timer.day).sessions=(record(db.timer.day).sessions||0)+1;else if(!confirm('End this session early?'))return;db.timer=null}else db.timer={day,end:Date.now()+600000};save();render()}
+setInterval(()=>{if($('#clock'))$('#clock').textContent=timer()},500)
+function note(d){return '<article><h3>Daily reflection</h3><p>What clicked today? What will you try next?</p><textarea aria-label="Reflection" placeholder="A small win or a lesson…" oninput="record(day).note=this.value;save()">'+esc(d.note||'')+'</textarea><small>Saved on this browser</small></article>'}
+let range=0
+function trend(logged){
+ const end=today(),start=range===2?historyStart:[historyStart,shift(end,range? -29:-6)].sort()[1]
+ const dates=[]
+ for(let v=start;v<=end;v=shift(v,1)) dates.push(v)
+ const entries=dates.filter(logged),avg=entries.reduce((a,v)=>a+score(v),0)/entries.length
+ const label=v=>fmt(v,{month:'short',day:'numeric',...(range===2?{year:'numeric'}:{})})
+ let ink='',prev=null
+ dates.forEach((v,i)=>{
+ if(!logged(v)){prev=null;return}
+ let x=dates.length===1?50:100*i/(dates.length-1),y=196-score(v)*22.75
+ if(prev)ink+='<line x1="'+prev.x+'%" y1="'+prev.y+'" x2="'+x+'%" y2="'+y+'" stroke="currentColor" stroke-width="3"/>'
+ ink+='<circle cx="'+x+'%" cy="'+y+'" r="'+(dates.length>90?2:5)+'" fill="currentColor" stroke="#19241f"><title>'+label(v)+' · '+score(v)+'/8</title></circle>'
+ prev={x,y}
+ })
+ return `<article class=gap><div class="row wrap"><h2>Score trend</h2><div class=ranges>${['Weekly','Monthly','All time'].map((name,i)=>`<button aria-pressed="${range===i}" onclick="range=${i};render()">${name}</button>`).join('')}</div></div>
+ <div class="row wrap"><span class=gold>${entries.length?avg.toFixed(1)+' / 8 average':'No scores yet'}</span><small>${['Last 7 days','Last 30 days','Since '+label(historyStart)][range]} · ${entries.length} days logged</small></div>
+ <div class=plot><svg role="img" aria-label="Daily score out of eight. Missing days are gaps.">${Array.from({length:9},(_,i)=>`<text x="-23" y="${18+i*22.75}" fill="#b2bfb6" font-size="12">${8-i}</text><line x2="100%" y1="${14+i*22.75}" y2="${14+i*22.75}" stroke="#39483e"/>`).join('')}${ink}</svg>
+ ${!entries.length?'<span>Log a day to start your graph.</span>':''}</div>
+ <div class="row muted" style="justify-content:${dates.length===1?'center':'space-between'}">${dates.length===1?label(end):'<small>'+label(start)+'</small><small>'+label(end)+'</small>'}</div>
+ <small>${entries.length===1?'Your first score is in. Each new day adds a point.':'Only logged days count toward the average.'}</small></article>`
+}
+
+const planned={},shifts={}
+function calendarTasks(d,date){const x=null,fallback=null
+ const tasks=d.tasks.filter(t=>(!t.usualShift||t.on||t.x!=='Work shift · 7 AM–4 PM')&&(!t.calendarShift||t.on)&&(!t.eventId||t.on||t.manualEvent))
+ if((x||fallback)&&!tasks.some(t=>t.manualShift||t.calendarShift||t.x===(x||fallback)))tasks.push({x:x||fallback,calendarShift:true})
+ for(const entry of planned[date]||[]){
+  if(!tasks.some(t=>t.eventId===entry.eventId||t.x===entry.x))tasks.push({...entry})
+ }
+ function order(t){
+  if(!t.calendarShift)return t.at||'99'
+  let m=t.x.match(/(\d+)(?::(\d+))? (AM|PM)/)
+  return m?String(+m[1]%12+(m[3]==='PM'?12:0)).padStart(2,'0')+':'+(m[2]||'00'):'00'
+ }
+ return tasks.sort((a,b)=>order(a).localeCompare(order(b)))
+}
+
+function inferHabit(x){
+ const terms=[
+ [7,/\b(gym|workout|work out|exercise|training|rest day|fitness|lifting|cardio|rehab)\b/i],
+ [4,/\b(faith|scripture|church|bible|prayer|pray|devotional|small group)\b/i],
+ [3,/\b(room|clean|cleaning|tidy|laundry|declutter|chores|reset my space)\b/i],
+ [0,/\b(sleep|bedtime|lights out)\b/i],
+ [1,/\b(start on time|arrive on time|punctuality)\b/i],
+ [2,/\b(business|sales|wholesaling|seller|buyer|leads|project|weekly review|prep|decompress|rest|priority)\b/i],
+ [6,/\b(family|girlfriend|together|date night|friends?|catch up|check in|call|text|reply|mom|dad)\b/i]]
+ return terms.find(([,re])=>re.test(x))?.[0]??5
+}
+function syncHabits(d){
+ const active=new Set(d.tasks.filter(t=>t.on).map(t=>t.habit??inferHabit(t.x)))
+ const prior=d.linked||[]
+ const manual=d.checks.filter(i=>!prior.includes(i))
+ d.skipped=(d.skipped||[]).filter(i=>active.has(i))
+ d.linked=[...active].filter(i=>Number.isInteger(i)&&i>=0&&i<habits.length&&!manual.includes(i)&&!d.skipped.includes(i))
+ d.checks=manual.concat(d.linked)
+}
+function markHabit(i){
+ const d=record(day)
+ if(d.checks.includes(i)){
+ if(d.tasks.some(t=>t.on&&(t.habit??inferHabit(t.x))===i))d.skipped.push(i)
+ d.checks=d.checks.filter(n=>n!==i)
+ }else{d.skipped=d.skipped.filter(n=>n!==i);d.checks.push(i)}
+ d.linked=d.linked.filter(n=>n!==i)
+ save();render()
+}
+function editTask(i){
+ const d=record(day),t=d.tasks[i]||{x:''}
+ edit(i===undefined?'New commitment':'Edit task',t.x,x=>{
+ if(i===undefined)d.tasks.push(t)
+ if(x!==t.x){t.manualEvent=!!t.eventId;t.manualShift=!!t.calendarShift;t.calendarShift=false}
+ t.x=x
+ const choice=$('#linkHabit').value
+ t.habit=choice===''?null:Number(choice)
+ syncHabits(d)
+ })
+ const select=$('#linkHabit'),input=dlg.querySelector('input')
+ select.parentElement.hidden=false
+ select.innerHTML='<option value="">Automatic</option>'+habits.map((h,j)=>'<option value="'+j+'">'+h+'</option>').join('')+'<option value="-1">No link</option>'
+ select.value=t.habit??''
+ input.oninput=()=>select.options[0].textContent='Auto · '+habits[inferHabit(input.value)]
+ input.oninput()
+}
+
+function excludeCalledOffShift(){}
+const shelf=[
+['Book','Atomic Habits','James Clear','Discipline','Give the next task a clear starting cue.','Before gaming, write down the first two minutes of my next business task.','jamesclear.com/atomic-habits',2],
+['Video','Inside the mind of a master procrastinator','Tim Urban · TED','Discipline','Look for the moment you can interrupt that pattern.','Set a stopping alarm and switch activities without opening my phone.','www.ted.com/talks/tim_urban_inside_the_mind_of_a_master_procrastinator',1],
+['Video','How to Talk to Users','Y Combinator · Startup School','Business','Practice learning what matters to a seller before discussing a deal.','Draft three open questions for a mock seller call about timing, property condition and priorities.','www.youtube.com/watch?v=z1iF1c8w5Lg',2],
+['Book','The Coaching Habit','Michael Bungay Stanier','Leadership','Give them room to solve a problem first.','Ask someone I’m teaching what they would try next, then listen.','boxofcrayons.com/the-coaching-habit/',6],
+['Video','10 ways to have a better conversation','Celeste Headlee · TED','Relationships','Practice giving the other person more space to finish a thought.','Ask a follow-up question before sharing my own experience.','www.ted.com/talks/celeste_headlee_10_ways_to_have_a_better_conversation',6],
+['Book','Difficult Conversations','Douglas Stone, Bruce Patton & Sheila Heen','Relationships','Practice raising a concern early.','Tell someone what bothered me calmly and ask for their perspective.','www.penguinrandomhouse.com/books/331191/difficult-conversations-by-douglas-stone-bruce-patton-and-sheila-heen/9780553752588/',6],
+['Video','Generosity','BibleProject','Faith','Start with something you can give today.','Read a passage from the video and offer someone a practical favor.','bibleproject.com/videos/generosity/',4],
+['Book','Deep Work','Cal Newport','Focus','Use one of your short business sessions to finish a deliverable before exploring another idea.','Put my phone away and give five sample wholesaling leads a next step and follow-up date.','calnewport.com/deep-work-rules-for-focused-success-in-a-distracted-world/',2]]
+let filter=0
+const waiting=new Set()
+function bookingError(){return "Local notes only"}
+function libraryReview(i,expanded=false){
+ const r=db.reviews?.[i]
+ if(!r||!/^\d+$/.test(String(i)))return coaching(i)
+ const hint=r.state==='failed'?'Review unavailable':r.booking==='failed'?'Scheduling needs attention':r.state==='pending'?'Getting feedback…':r.booking==='pending'?'Scheduling exercise…':''
+ return `${hint?'<small>'+hint+'</small>':''}<button class="more gold" aria-expanded="${expanded}" aria-controls="review-${i}" onclick="toggleReview(this)"><span>${expanded?'See less':'See more'}</span>${ic('chevron-down')}</button><div class="reviewBody" id="review-${i}" ${expanded?'':'hidden'}><b>My notes</b><p>${esc(r.notes||'')}</p>${coaching(i)}</div>`
+}
+function toggleReview(button){
+ const panel=document.getElementById(button.getAttribute('aria-controls'))
+ panel.hidden=!panel.hidden
+ button.setAttribute('aria-expanded',String(!panel.hidden))
+ button.querySelector('span').textContent=panel.hidden?'See more':'See less'
+}
+function coaching(){return ""}
+function reviewNow(i){if(db.reviews[i])db.reviews[i].state="saved";save()}
+function completeReading(i){
+ const source=readingOrigin?.index===i?readingOrigin:null
+ const date=source?.date||today()
+ if(date>today())return false
+ const d=record(date)
+ d.tasks=calendarTasks(d,date);const matches=t=>!practiceKey(t)&&resourceIndex(t)===i
+ const task=source?d.tasks.find(t=>(t===source.task||(t.eventId&&t.eventId===source.task?.eventId))&&matches(t)):
+   d.tasks.find(t=>!t.on&&matches(t))
+ if(!task||task.on)return false
+ task.on=true
+ syncHabits(d)
+ return true
+}
+function openNotes(i){
+ const box=$('#notes'),field=box.querySelector('textarea'),old=db.reviews?.[i]
+ box.querySelector('h2').textContent=shelf[i][1]
+ field.value=db.drafts?.[i]??old?.notes??''
+ const status=box.querySelector('output'),send=box.querySelector('.primary')
+ status.textContent=old?.feedback|| (old?'Notes saved in Playbook.':'')
+ send.disabled=!field.value.trim()
+ field.oninput=()=>{
+ send.disabled=!field.value.trim()
+ ;(db.drafts??={})[i]=field.value
+ save()
+ status.textContent='Draft saved in Playbook'
+ }
+ const undo=box.querySelector('.undo')
+ undo.hidden=!db.finished.includes(i)
+ undo.onclick=()=>{box.close();toggle(db.finished,i)}
+ box.querySelector('form').onsubmit=async e=>{
+ e.preventDefault()
+ const notes=field.value.trim()
+ if(!notes)return
+ const [type,title,author]=shelf[i]
+ const item=old?.notes===notes?old:{id:crypto.randomUUID(),type,title,author,notes,submitted:new Date().toISOString()}
+ ;(db.reviews??={})[i]=item
+ if(db.drafts)delete db.drafts[i]
+ if(!db.finished.includes(i))db.finished.push(i)
+ const completed=completeReading(i)
+ save();box.close();render()
+ if(completed)$('#reviewStatus').textContent='Notes submitted · Commitment completed'
+ if(!item.feedback)reviewNow(i,true)
+ }
+ box.showModal();field.focus()
+}
+
+function scheduledChapter(i){
+ if(readingOrigin?.index!==i||shelf[i][0]!=='Book')return ''
+ const title=readingOrigin.task.x.replace(shelf[i][1],'')
+ if(/next chapter after/i.test(title))return ''
+ const match=title.match(/\b(?:chapter|ch)\.?\s*[:#-]?\s*(\d+)\b/i)
+ return match?'Chapter '+Number(match[1]):''
+}
+function chapterKey(i){
+ const label=scheduledChapter(i)
+ if(!label)return String(i)
+ const old=db.chapterDrafts?.[i]?.chapter?.trim()
+ if(old&&new RegExp('^(?:ch(?:apter)?[.]?\\s*)?'+label.slice(8)+'\\b','i').test(old))return String(i)
+ return i+'-'+label.slice(8)
+}
+function otherDrafts(i){
+ return Object.keys(db.chapterDrafts||{}).filter(k=>k.startsWith(i+'-')&&/^\d+-\d+$/.test(k)&&k!==chapterKey(i)).map(k=>`<button class="gold" onclick="chapterNotes(${i},'${k}')">Resume ${esc(db.chapterDrafts[k].chapter||'chapter draft')}</button>`).join('')
+}
+function chapterList(i){
+ const entries=Object.entries(db.reviews||{}).filter(([k,r])=>/^c[0-9a-f-]{36}$/.test(k)&&r.book===i).reverse()
+ return `<button class="gold" onclick="chapterNotes(${i})">${db.chapterDrafts?.[chapterKey(i)]?'Continue chapter notes':'+ Chapter notes'}</button>`+otherDrafts(i)+entries.map(([k,r])=>`<details class="chapter"><summary>${esc(r.chapter)}</summary><small>${esc(r.submitted.slice(0,10))}</small><p style="white-space:pre-wrap">${esc(r.notes)}</p><div id="coach${k}" aria-live="polite">${coaching(k)}</div></details>`).join('')
+}
+function chapterNotes(i,key=chapterKey(i)){
+ const suggested=scheduledChapter(i),linked=key===chapterKey(i)
+ $('#chapterDialog').onclose=()=>{if(page===4&&db.chapterDrafts?.[key])render()}
+ const box=$('#chapterDialog'),f=box.querySelector('form'),draft=db.chapterDrafts?.[key]
+ box.querySelector('h2').textContent=shelf[i][1]
+ f.elements.chapter.value=draft?.chapter??suggested
+ f.elements.memo.value=draft?.notes||''
+ const read=()=>({chapter:f.elements.chapter.value.trim(),notes:f.elements.memo.value.trim()})
+ function validate(){
+ const {chapter,notes}=read()
+ f.querySelector('.primary').disabled=!chapter||!notes
+ }
+ validate()
+ f.oninput=()=>{
+ ;(db.chapterDrafts??={})[key]={chapter:f.elements.chapter.value,notes:f.elements.memo.value}
+ validate();save()
+ }
+ f.onsubmit=e=>{
+ e.preventDefault()
+ const {chapter,notes}=read()
+ if(!chapter||!notes)return
+ const [type,title,author]=shelf[i]
+ const id=crypto.randomUUID(),k='c'+id
+ ;(db.reviews??={})[k]={id,book:i,type,title:title+' · '+chapter,chapter,author,notes,submitted:today(),skill:shelf[i][3]}
+ if(db.chapterDrafts)delete db.chapterDrafts[key]
+ const completed=linked&&completeReading(i)
+ save();box.close();render()
+ $('#reviewStatus').textContent=completed?'Chapter saved · Reading commitment completed':'Chapter notes saved'
+ reviewNow(k,true)
+ }
+ box.showModal()
+ if(f.elements.chapter.value)f.elements.memo.focus();else f.elements.chapter.focus()
+}
+
+const libraryMobile=matchMedia('(max-width:760px)')
+function stackBooks(){
+ const grid=main.querySelector('.books')
+ if(!grid)return
+ const cards=[...grid.querySelectorAll('article')].sort((a,b)=>Number(a.id.slice(9))-Number(b.id.slice(9)))
+ if(libraryMobile.matches){grid.replaceChildren(...cards);return}
+ const columns=[0,1].map(()=>{const col=document.createElement('div');col.className='bookStack';return col})
+ cards.forEach((card,i)=>columns[i%2].append(card))
+ grid.replaceChildren(...columns)
+}
+libraryMobile.addEventListener('change',stackBooks)
+function library(){
+ const done=db.finished??=[]
+ const next=shelf.findIndex((_,i)=>!done.includes(i))
+ return `<div class="row wrap gap"><div class=ranges>${['All','Books','Videos','Finished'].map((x,i)=>`<button aria-pressed="${filter===i}" onclick="filter=${i};render()">${x}</button>`).join('')}</div><small>${done.length} of ${shelf.length} finished</small></div>
+ <p id=reviewStatus role=status></p><small id=chapterStatus role=status></small><div class="grid books">${shelf.map(([type,title,by,topic,why,task,url,habit],i)=>{
+ if(filter===3?!done.includes(i):filter&&type!==(filter===1?'Book':'Video'))return ''
+ const added=record(today()).tasks.some(t=>t.reading===i)
+ return `<article tabindex="-1" id="resource-${i}"><div class="line gold">${ic(type==='Book'?'book-open':'play')}${type} · ${topic}${i===next?' · Up next':''}</div>
+ <h2>${title}</h2><small>${by}</small><p>${why}</p>
+ <div class=practice>${task}<button class=gold ${added?'disabled':''} onclick="record(today()).tasks.push({x:shelf[${i}][5],reading:${i},habit:${habit}});save();render()">${added?'Added to today':'+ Add to today'}</button></div>
+ <div class="row wrap"><a class="line gold" target="_blank" rel="noopener noreferrer" href="https://${url}">${type==='Book'?'Book details':'Watch video'} ${ic('arrow-up-right')}</a><button class="outline" onclick="openNotes(${i})">${done.includes(i)?'✓ Notes':db.drafts?.[i]?'Continue notes':type==='Book'?'Finish book':'Finish'}</button></div><div id="coach${i}" aria-live=polite>${libraryReview(i)}</div>${type==='Book'?chapterList(i):''}</article>`
+ }).join('')}</div>${filter===3&&!done.length?'<p>Mark a book or video as finished to see it here.</p>':''}`
+}
+
+function skillOf(t){
+ const linked=Object.entries(db.reviews||{}).find(([,r])=>t.eventId&&r.entry?.eventId===t.eventId)
+ const topic=shelf[t.reading??linked?.[0]]?.[3]
+ const known=t.skill||db.reviews?.[practiceKey(t)]?.skill||linked?.[1].skill
+ if(known)return known
+ for(const [name,re] of [
+ ['Sales',/seller|buyer|wholesal|pitch|prospect|sales|customer|selling|negotiat/i],
+ ['Communication',/conversation|listen|speak|assertive|ask a question|talk/i],
+ ['Leadership',/teach|mentor|leadership|delegat/i],
+ ['Focus',/focus|distraction|phone|scroll|concentrat/i],
+ ['Discipline',/habit|routine|transition|procrastin|start a task/i],
+ ['Faith',/prayer|faith|scripture|bible/i]])if(re.test(t.x))return name
+ return topic||'General practice'
+}
+function skillSnapshot(){
+ const rows=[]
+ for(const date of Object.keys(db.days).sort()){
+ if(date>today())continue
+ for(const t of db.days[date].tasks){
+ const key=practiceKey(t)
+ if(!t.on||(!key&&t.reading==null))continue
+ const r=db.reviews?.[key]
+ rows.push([date,String(skillOf(t)).slice(0,52),r?.rating||'',r?.result||''])
+ }}
+ return rows.slice(-240)
+}
+function shareSkills(){}
+function visitResource(i,fromTask=false,taskIndex){
+ const origin=fromTask?{date:day,index:i,task:record(day).tasks[taskIndex]}:null
+ filter=0;go(4);readingOrigin=origin
+ const card=document.getElementById('resource-'+i)
+ card.focus({preventScroll:true});card.scrollIntoView({block:'center'});if(fromTask&&card.getBoundingClientRect().bottom>innerHeight-88)card.querySelector('button.outline').scrollIntoView({block:'center'})
+}
+function candidates(name){
+ const topic=name.trim().toLowerCase()
+ const related=[
+ [/focus|attention|distraction|concentration|productiv|time management/,['focus','discipline']],
+ [/habit|procrastin|consisten|routine|discipline|self.control|transition/,['discipline','focus']],
+ [/wholesal|seller|buyer|sales|selling|pitch|customer|negotiat|business|network|entrepreneur/,['business','sales','relationships','communication']],
+ [/coach|teach|leadership|delegat|mentor/,['leadership','communication','relationships']],
+ [/communication|listen|conversation|relationship|conflict|speak|assertive|social/,['communication','relationships','leadership']],
+ [/faith|prayer|scripture|generosity/,['faith']],
+ [/fitness|athlet|strength|mobility/,['fitness','athletic mastery']]
+ ].find(([re])=>re.test(topic))?.[1]||[]
+ const matches=shelf.map(([type,title,author,category],i)=>{
+ const tag=category.toLowerCase(),rank=related.indexOf(tag)
+ const weight=tag===topic?10:topic.length>3&&title.toLowerCase().includes(topic)?8:rank>=0?6-rank:0
+ return {type,title,category,i,weight,finished:db.finished?.includes(i)}
+ }).filter(x=>x.weight).sort((a,b)=>Number(!!a.finished)-Number(!!b.finished)||b.weight-a.weight)
+ return matches
+}
+function skillPicks(name){
+ const matches=candidates(name)
+ return ['Book','Video'].map(kind=>{
+ const pick=matches.find(x=>x.type===kind)
+ if(!pick)return ''
+ return `<button class="pick" onclick="visitResource(${pick.i})">${ic(kind==='Book'?'book-open':'play')}<span><small>${pick.finished?'Revisit · ':''}${kind} · ${esc(pick.category)}</small><br>${esc(pick.title)}</span>${ic('arrow-right')}</button>`
+ }).join('')||'<p>No close Library match yet.</p>'
+}
+function rankSkills(groups){
+ const ranking=[]
+ let rated=0
+ for(const [name,rows] of groups){
+ const attempts=rows.filter(x=>x.r?.result||x.r?.rating).slice(-6).reverse()
+ rated+=attempts.length
+ let need=0,weight=0,misses=0,hard=0
+ attempts.forEach(({r},i)=>{
+ const w=Math.pow(.75,i)
+ const difficulty=['Got stuck','Too hard'].includes(r.rating)
+ const missed=['Partly','Not yet'].includes(r.result)
+ if(difficulty)hard++
+ if(missed)misses++
+ need+=w*(r.result==='Met'?0:r.result==='Not yet'?1:missed ? 0.6 : difficulty ? 0.4 : 0)
+ weight+=w
+ })
+ if(!need||attempts.slice(0,2).every(x=>x.r.result==='Met'))continue
+ const label=attempts.length===1?'Early signal':misses>1?'Repeated challenge':'Worth reviewing'
+ const reason=misses?`Goal partly met or missed on ${misses} of ${attempts.length} recent attempts.`:`You reported getting stuck or finding it too hard ${hard} time${hard===1?'':'s'}.`
+ ranking.push({name,reason,label,score:need/(weight+1),latest:attempts[0].r})
+ }
+ ranking.sort((a,b)=>b.score-a.score)
+ return {ranking,rated}
+}
+function priorities(groups){
+ const {ranking,rated}=rankSkills(groups)
+ const intro=ranking.length?'Based on up to six recent check-ins per skill in this period. Recent results count more.':rated?'No clear priority in this period. Keep checking in as the exercises get harder.':'Your first rated exercise will help rank your skills. Until then, start with your goal of reducing procrastination.'
+ return `<section class="gap priorities"><h2>What to work on</h2><p>${intro}</p>${ranking.slice(0,3).map(({name,reason,label,latest},n)=>`<article><div class="row wrap"><h3>${n+1}. ${esc(name)}</h3><small class=gold>${label}</small></div><p>${reason} Latest check-in · ${esc([latest.rating,latest.result].filter(Boolean).join(' · '))}</p><div class=picks>${skillPicks(name)}</div></article>`).join('')}${rated?'':'<div class=picks>'+skillPicks('Discipline')+'</div>'}</section>`
+}
+
+function skillsView(){
+ const end=today(),start=range===2?historyStart:shift(end,range?-29:-6)
+ const groups=new Map()
+ for(const date of Object.keys(db.days).sort()){
+ if(date<start||date>end)continue
+ for(const t of db.days[date].tasks){
+ const k=practiceKey(t)
+ if(!t.on||(!k&&t.reading==null))continue
+ const name=skillOf(t)
+ if(!groups.has(name))groups.set(name,[])
+ groups.get(name).push({date,t,r:db.reviews?.[k]})
+ }}
+ const cards=[...groups].sort((a,b)=>b[1].at(-1).date.localeCompare(a[1].at(-1).date)).map(([name,rows])=>{
+ const rated=rows.filter(x=>x.r?.answer),results=rated.filter(x=>x.r.result)
+ const latest=rated.at(-1)?.r
+ const wins=results.filter(x=>x.r.result==='Met').length
+ const count=results.length
+ const marks=results.slice(-12).map(({date,r})=>'<span class="step" title="'+date+' · '+esc(r.result)+'" style="height:'+({Met:42,Partly:26,'Not yet':10}[r.result]||10)+'px"></span>').join('')
+ const next=latest?.entry?.x
+ return `<details class="skill"><summary>${esc(name)} <small> · ${rows.length} completed · ${rated.length} check-ins</small></summary>
+ ${count?`<div class="row wrap"><span class=gold>Goal met on ${wins} of ${count} rated attempts</span><div class=steps>${marks}</div></div><small>Last ${Math.min(count,12)} results, oldest first. Short, medium and tall bars mean not yet, partly and met.</small>`:'<p>Rate your goal at the next check-in to start a trend.</p>'}
+ ${next?'<p class=gold>Follow-up · '+esc(latest.date)+' · '+esc(next)+'</p>':''}
+ ${rows.slice().reverse().map(({date,t,r})=>`<div class=attempt><small>${date} · ${esc(r?.rating||'No check-in')}${r?.result?' · Goal '+esc(r.result.toLowerCase()):''}</small><div>${esc(t.x)}</div>${r?.answer?'<p>'+esc(r.answer)+'</p>':''}${r?.feedback?'<details><summary>Coach feedback</summary><p>'+esc(r.feedback)+'</p></details>':''}</div>`).join('')}</details>`
+ }).join('')
+ return priorities(groups)+`<section class=gap><h2>Skill progress</h2><p>${['Last 7 days','Last 30 days','All time'][range]} · ${cards?'Open a skill to compare your results and coaching.':'Complete a coaching exercise or Library activity to see it here.'}</p>${cards}</section>`
+}
+
+function practiceKey(t){
+ if(!t.eventId)return ''
+ return t.practice||/Practice\s*·/i.test(t.x)||Object.values(db.reviews||{}).some(r=>r.entry?.eventId===t.eventId)?'p'+t.eventId:''
+}
+function finishTask(i){
+ const d=record(day),t=d.tasks[i],key=practiceKey(t)
+ t.on=!t.on
+ if(key)t.practice=true
+ syncHabits(d);save();render()
+ if(t.on&&key&&!db.reviews?.[key])askPractice(i)
+}
+function practicePanel(k,i){
+ const r=db.reviews?.[k]
+ if(!r)return '<button class="gold" onclick="askPractice('+i+')">How did it go?</button>'
+ const retry=r.state==='failed'||r.booking==='failed'
+ return '<div class="practice"><small>'+esc(r.rating)+' · '+esc(r.answer)+'</small><p style="white-space:pre-wrap">'+esc(r.feedback|| (retry?'Feedback saved.':'Reviewing your feedback…'))+'</p>'+
+ (r.booking==='ready'?'<p class="gold">Next · '+esc(r.date+' · '+r.entry.x)+'</p>':r.booking==='pending'?'Finding time …':'')+
+ (retry?'<button class=gold onclick="reviewNow(&quot;'+k+'&quot;,true)">Retry</button>':'')+'</div>'
+}
+function askPractice(i){
+ const t=record(day).tasks[i],k=practiceKey(t),box=$('#practiceDialog')
+ if(!/^p[a-f0-9]{24}$/.test(k)||db.reviews?.[k])return
+ const form=box.querySelector('form'),draft=db.practiceDrafts?.[k]
+ box.querySelector('p').textContent=t.x
+ form.reset()
+ form.elements.skill.value=draft?.skill||skillOf(t)
+ form.elements.result.value=draft?.result||""
+ $("#skillList").innerHTML=[...new Set([...shelf.map(x=>x[3]),"Sales","Communication",...Object.values(db.reviews||{}).map(x=>x.skill).filter(Boolean)])].map(x=>'<option>'+esc(x)+'</option>').join("")
+ form.elements.answer.value=draft?.answer||''
+ form.elements.rating.value=draft?.rating||''
+ form.oninput=()=>{
+ ;(db.practiceDrafts??={})[k]={skill:form.elements.skill.value,result:form.elements.result.value,answer:form.elements.answer.value,rating:form.elements.rating.value}
+ save()
+ }
+ form.onsubmit=e=>{
+ e.preventDefault()
+ const answer=form.elements.answer.value.trim(),rating=form.elements.rating.value
+ if(!answer||!rating)return
+ const prior=Object.values(db.reviews||{}).find(r=>r.entry?.eventId===t.eventId)
+ const skill=form.elements.skill.value.trim()||skillOf(t),result=form.elements.result.value
+ t.skill=skill
+ const notes=JSON.stringify({skill,result,exercise:t.x,previousCoaching:prior?.feedback?.slice(0,1600),lastResult:prior?.answer?.slice(0,500),difficulty:rating,outcome:answer})
+ ;(db.reviews??={})[k]={id:crypto.randomUUID(),title:'Practice check-in',author:'Reader',skill,result,answer,rating,notes,state:'pending'}
+ if(db.practiceDrafts)delete db.practiceDrafts[k]
+ save();box.close();render();reviewNow(k,true)
+ }
+ box.showModal()
+}
+function resourceIndex(t){
+ if(Number.isInteger(t.reading)&&shelf[t.reading])return t.reading
+ const clean=x=>x.normalize('NFKD').toLowerCase().replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+ const label=' '+clean(t.x)+' '
+ const cue=label.match(/\b(read|reading|book|watch|watching|video)\b/)
+ if(!cue)return -1
+ const type=['read','reading','book'].includes(cue[1])?'Book':'Video'
+ let best=-1,size=0
+ shelf.forEach(([kind,title],i)=>{
+ const name=clean(title)
+ if(kind===type&&name.length>size&&label.includes(' '+name+' ')){best=i;size=name.length}
+ })
+ return best
+}
+function resourceRow(t,i,index){
+ const item=shelf[index]
+ return `<div class="line resourceRow"><button class="check" aria-label="Mark ${esc(item[0])} commitment complete" aria-pressed="${!!t.on}" onclick="finishTask(${i})"><span class=box>${t.on?ic('check'):''}</span></button><button class="resourceOpen" onclick="visitResource(${index},true,${i})"><span class="${t.on?'done':''}">${esc(t.x)}</span><small class="line gold">${ic(item[0]==='Book'?'book-open':'play')}Open in Library</small></button><button aria-label="Edit task" onclick="editTask(${i})">${ic('pencil')}</button></div>`
+}
+
+const drills={}
+function taskRow(t,i){
+ const index=resourceIndex(t)
+ if(index>=0&&!practiceKey(t))return resourceRow(t,i,index)
+ const key=practiceKey(t)
+ const checkButton=key?check:commitment
+ return '<div class=line>'+checkButton(t.x,t.on,'finishTask('+i+')')+'<button aria-label="Edit task" onclick="editTask('+i+')">'+ic('pencil')+'</button></div>'+
+ (Object.hasOwn(drills,t.eventId)?'<details class="chapter"><summary>Practice instructions</summary><p>'+esc(drills[t.eventId])+'</p></details>':'')+
+ (key&&t.on?'<div aria-live="polite" id="coach'+key+'">'+practicePanel(key,i)+'</div>':'')
+}
+
+function render(){
+excludeCalledOffShift()
+Object.values(db.days).forEach(syncHabits)
+$('nav').innerHTML=names.map((n,i)=>'<button class="'+(i===page?'on':'')+'" onclick="go('+i+')">'+ic(n)+tabs[i]+'</button>').join('')
+let d=record(day),count=score(day),hour=new Date().getHours(),num=Math.floor((Date.parse(today())-Date.parse(db.start))/86400000)+1
+let html='<h1>'+tabs[page]+'</h1>'
+d.tasks=calendarTasks(d,day)
+if(!page)html=`
+<div class="row wrap"><h1>${day===today()?'Good '+(hour<12?'morning':hour<18?'afternoon':'evening'):'Daily check-in'}</h1><div class="line muted">${ic('calendar-days')}${fmt(day,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</div></div>
+<section class=hero>${art}<div class="line gold">${ic('target')}${day===today()?'Today’s':'Daily'} focus</div><h2>${esc(d.focus||'Start with ten minutes.')}</h2>
+<div class=line><button class=primary onclick="run()" ${day!==today()&&!db.timer?'disabled':''}>${ic(db.timer?'square':'play')}<span class=clock id=clock>${timer()}</span></button><button class=outline onclick="edit('Daily focus',record(day).focus||'',x=>record(day).focus=x)">${ic('pencil')}${d.focus?'Edit':'Set'} focus</button></div></section>
+<div class=grid><div><article><div class=row><h2>Daily scorecard</h2><div class=ring style="--p:${100*count/8}%"><span>${count} / 8</span></div></div>
+${habits.map((h,i)=>check(h,d.checks.includes(i),'markHabit('+i+')',symbols[i])).join('')}</article>${note(d)}</div>
+<div><article><div class=row><h2>${fmt(day,{month:'long',year:'numeric'})}</h2><button class=gold onclick="go(0)">Today</button></div>${week(day)}<div class="row muted"><span>${d.sessions||0} focus sessions</span><button class=gold onclick="month=day<today()?day.slice(0,7):'';page=2;render();scrollTo(0,0)">View progress ${ic('arrow-up-right')}</button></div></article>
+<article><div class=row><h2>Commitments</h2><button aria-label="Add commitment" class=outline onclick="editTask()">${ic('plus')}</button></div>
+${d.tasks.map(taskRow).join('')||'<p>Choose one thing to finish before opening a new project.</p><button class=gold onclick="this.parentNode.querySelector(&quot;button&quot;).click()">Add a commitment</button>'}</article>
+<article><div class=row><h3>30-day plan</h3><button class=gold onclick="go(1)">Day ${Math.min(30,Math.max(1,num))} ${ic('arrow-right')}</button></div>${plan[Math.min(4,Math.max(0,Math.floor((num-1)/7)))][0]}</article></div></div>`
+if(page===1)html+='<p>Started '+db.start+' · Day '+Math.max(1,Math.min(num,30))+' of 30. Work through each block at your own pace.</p>'+plan.map(([h,...a],i)=>{let b=db.plan[i]??=[];return '<details '+(i===Math.max(0,Math.min(4,Math.floor((num-1)/7)))?'open':'')+'><summary>Days '+(i*7+1)+'–'+Math.min(30,i*7+7)+' · '+h+' <small>'+b.length+'/'+a.length+'</small></summary>'+a.map((x,j)=>check(x,b.includes(j),'toggle(db.plan['+i+'],'+j+')')).join('')+'</details>'}).join('')
+if(page===2){
+ const first=historyStart.slice(0,7),last=today().slice(0,7)
+ if(!month||month>last||month<first)month=last
+ let days=[]
+ for(let v=month+'-01';v.startsWith(month)&&v<=today();v=shift(v,1))if(v>=historyStart)days.unshift(v)
+ const logged=v=>{let r=db.days[v];return r&&(r.checks.length||r.sessions||r.note||r.focus||r.tasks.some(t=>(!t.usualShift&&!t.calendarShift&&(!t.eventId||t.manualEvent))||t.on))}
+ const label=fmt(historyStart,{month:'short',day:'numeric',year:'numeric'})
+ html+=trend(logged)+skillsView()+`<h2>Daily history</h2><p>Tracking since ${label}. Select a day to see your scorecard, commitments and reflection.</p>
+ <div class="row gap"><button aria-label="Previous month" class=outline ${month<=first?'disabled':''} onclick="month=shift(month+'-01',-1).slice(0,7);render()">${ic('chevron-left')}</button>
+ <input id=historyMonth aria-label="History month" type=month min="${first}" max="${last}" value="${month}" onchange="if(this.validity.valid&&this.value){month=this.value;render()}">
+ <button class=outline aria-label="Next month" ${month>=last?'disabled':''} onclick="month=shift(month+'-01',31).slice(0,7);render()">${ic('chevron-right')}</button></div>
+ <div class=grid><article><h2>Daily scores</h2>${days.map(v=>`<button class="row historyRow" onclick="page=0;day='${v}';render();scrollTo(0,0)">${fmt(v,{weekday:'short',month:'short',day:'numeric'})}${logged(v)?`<meter max="8" value="${score(v)}"></meter>${score(v)}/8`:'<small>No entry</small>'}${ic('chevron-right')}</button>`).join('')}</article>
+ <article><h2>Monthly progress</h2><p>${days.filter(logged).length} of ${days.length} days logged · ${days.reduce((n,v)=>n+(db.days[v]?.sessions||0),0)} focus sessions</p>
+ <h3>Days completed per habit</h3>${habits.map((h,i)=>`<p class=row>${h}<span class=gold>${days.filter(v=>db.days[v]?.checks.includes(i)).length}/${days.length}</span></p>`).join('')}</article></div>`
+}
+
+if(page===3)html+='<section class=hero>'+art+'<h2>Personal routines</h2>Planning and reflection</section>'+manual.map(([h,...a],i)=>'<details '+(!i?'open':'')+'><summary>'+h+'</summary>'+a.map(x=>'<p>'+x+'</p>').join('')+'</details>').join('')
+if(page===4)html+=library()
+if(page===5)html+='<article class=gap><h2>Playbook</h2><p>Entries stay in this browser on this device. Save a backup before moving this file or clearing browser data.</p><button class=primary onclick="backup()">Download backup</button><p>Restore a Playbook backup</p><input type=file accept=".json" onchange="restore(this.files[0])"></article>'
+let opened=[...document.querySelectorAll('details')].map(x=>x.open)
+main.innerHTML=html
+if(page===4)stackBooks()
+if(page===1&&opened.length===5)document.querySelectorAll('details').forEach((x,i)=>x.open=opened[i])
+}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='Playbook-'+today()+'.json';a.click()}
+async function restore(f){if(!f)return;try{let x=JSON.parse(await f.text());if(typeof x.start!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.start))throw Error();if(!x.days||!x.plan||!Number.isFinite(Date.parse(x.start))||Object.values(x.days).some(v=>!Array.isArray(v.checks)||!Array.isArray(v.tasks)||typeof(v.sessions??0)!=='number')||Object.values(x.plan).some(v=>!Array.isArray(v)))throw Error();if(Object.values(x.days).some(v=>v.tasks.some(t=>!t||typeof t.x!=='string')))throw Error();if(confirm('Replace current entries with this backup?')){db=x;save();go(0)}}catch{alert('Choose a valid Playbook backup.')}}
+function syncRidgeline(){
+ let logs
+ try{logs=JSON.parse(localStorage.getItem('mobile-ridge-v1'))?.logs}catch{return false}
+ let changed=false
+ for(const [date,l] of Object.entries(logs||{})){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today()||!l?.done||!Number.isFinite(l.finishedAt))continue
+  const d=db.days[date]||{checks:[],tasks:[]}
+  if(d.ridgeSaved>=l.finishedAt)continue
+  const tasks=calendarTasks(d,date),gym=tasks.find(t=>!practiceKey(t)&&gymTask(t.x))
+  if(!gym)continue
+  gym.on=true
+  d.tasks=tasks
+  d.ridgeSaved=l.finishedAt
+  syncHabits(d)
+  db.days[date]=d
+  changed=true
+ }
+ if(changed)save()
+ return changed
+}
+function refreshGym(){
+ const changed=syncRidgeline()
+ if(changed){render();return}
+ const percent=gymPercent(day)
+ for(const link of document.querySelectorAll('.gymLink')){
+  if(link.previousElementSibling?.getAttribute('aria-pressed')==='true')continue
+  const meter=link.querySelector('.gymProgress')
+  if((meter?.querySelector('progress')?.value??null)===percent)continue
+  meter?.remove()
+  link.insertAdjacentHTML('beforeend',gymMeter(percent))
+ }
+}
+window.addEventListener('pageshow',refreshGym)
+window.addEventListener('storage',e=>{if(e.key==='mobile-ridge-v1')refreshGym()})
+window.addEventListener('focus',refreshGym)
+const returnedDay=location.hash.match(/^#workout=(\d{4}-\d{2}-\d{2})$/)?.[1]
+if(returnedDay && Number.isFinite(Date.parse(returnedDay))){
+ day=returnedDay
+ history.replaceState(null,'',location.pathname)
+}
+syncRidgeline();render()
+</script></html>
+
+
+
+
+
+
+
+
