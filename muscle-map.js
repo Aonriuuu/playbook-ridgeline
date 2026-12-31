@@ -1,10 +1,12 @@
 /* Ridgeline • daily planning. Scores are editable planning conventions, not physiological limits. */
 const MuscleMap=(()=>{
-const names={chest:'Chest',back:'Back',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',grip:'Forearms',core:'Core',glutes:'Glutes',quads:'Quads',hams:'Hamstrings',calves:'Calves'}
+const names={chest:'Chest',back:'Back',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',grip:'Forearms',core:'Core',glutes:'Glutes',quads:'Quads',hams:'Hamstrings',calves:'Calves',abductors:'Abductors',adductors:'Adductors'}
 const scale=['#ffffff','#55df90','#ffe258','#ff983c','#ff494e','#bd81ff']
 const labels=['None','Light','Moderate','Recovery check','High','Very high']
 const band=n=>n===0?0:n<3?1:n<5?2:n<7?3:n<9?4:5
 const rules=[
+ [/hip abduction/,{abductors:1}],
+ [/hip adduction/,{adductors:1}],
  [/squat|leg press/,{quads:1,glutes:.5}],
  [/romanian/,{hams:1,glutes:1,grip:.25,back:.25}],
  [/leg curl/,{hams:1}],
@@ -39,14 +41,14 @@ function region(n){
  [/trapezius|latissimus|teres major|rhomboid|spinalis thoracis|multifidus|longissimus|iliocostalis|thoracolumbar/,'back'],
  [/biceps brachii|brachialis|coracobrachialis/,'biceps'],[/triceps brachii|anconeus/,'triceps'],
  [/brachioradialis|carpi|pronator|supinator|palmaris|extensor digitorum$|digitorum superficialis|digitorum profundus/,'grip'],
- [/abdominis|oblique|serratus anterior|quadratus lumborum/,'core'],[/gluteus|tensor fasciae/,'glutes'],
+ [/abdominis|oblique|serratus anterior|quadratus lumborum/,'core'],[/gluteus medius|gluteus minimus|tensor fasciae/,'abductors'],[/adductor (longus|brevis|magnus|minimus)|gracilis|pectineus/,'adductors'],[/gluteus maximus/,'glutes'],
  [/vastus|rectus femoris/,'quads'],[/biceps femoris|semitendinosus|semimembranosus/,'hams'],
  [/gastrocnemius|soleus|plantaris/,'calves']
  ])if(r.test(n.toLowerCase()))return key
  return 'other'
 }
 function alternative(j,base){
- const options=[[squat,legPress],[supportedRow,pulldown],[hinge,curl],[press,incline],[lateral,rear],[calf,seatedCalf],[biceps,cableCurl],[triceps,overhead]]
+ const options=[[squat,legPress],[supportedRow,pulldown],[hinge,curl],[press,incline],[lateral,rear],[calf,seatedCalf],[biceps,cableCurl],[triceps,overhead],[hipOut,sideOut],[hipIn,sideIn]]
  return options[j].find(l=>l[0]!==base[0])
 }
 function balance(entry,prefs={}){
@@ -67,7 +69,7 @@ function balance(entry,prefs={}){
  }
  for(let j=0;j<plan.length;j++){
   if(plan[j][1])continue
-  // Keep the existing eight movement slots so logs, pairs and timers retain their meaning.
+  // Keep the existing movement slots so logs, pairs and timers retain their meaning.
   const replacement=draft[j][1]?alternative(j,base[j]):base[j]
   plan[j]=[replacement[0],1,replacement[2],replacement[3]]
   notes.push('Added 1 set of '+replacement[0]+' to keep the movement covered.')
@@ -160,7 +162,7 @@ async function open(){
  }
  const canEdit=editable(log)
  const prefs=db.mapSettings?.[id]
- draft={sets:[...(prefs?.sets||doses[log.dose]||[])],recovered:offset===0&&!!prefs?.recovered}
+ draft={sets:(doses[log.dose]||[]).map((n,j)=>prefs?.sets?.[j]??n),recovered:offset===0&&!!prefs?.recovered}
  preview=false;mode()
  get('.mapDate').textContent='Full body '+'ABC'[i]+' · '+id+' · Planned'
  get('.editMap').hidden=!canEdit
